@@ -23,7 +23,7 @@ CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id);
 
 -- Default admin user (password: "admin123" — change immediately)
 INSERT INTO users (username, password_hash, role) VALUES
-    ('admin', '$2a$10$rK.Y5pW3qJ8vN2xL7mF9hOzE6tB1cA4dS8fG0iH2jK4lM6nO8pQ0r', 'admin')
+    ('admin', 'bcrypt+sha512$98c97c407f1ae549d14f80ea5bd30475$12$75e047d9987591a5976c373f9719c0e3a985e7cbe1394c58', 'admin')
 ON CONFLICT (username) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS build_orders (
